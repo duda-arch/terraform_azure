@@ -2,6 +2,7 @@
 ## BEGIN FIREWALL ##
 ##                ##
 variable "icmp_rules" {
+  description = "Regras de rede (ICMP) liberadas no firewall."
   default = [
     {
       name                  = "Allow-ICMP-SubnetA-to-SubnetB"
@@ -20,6 +21,7 @@ variable "icmp_rules" {
   ]
 }
 variable "https_rules" {
+  description = "Regras de aplicação (HTTPS) liberadas no firewall."
   default = [
     {
       name             = "Allow-HTTPS-Rule1"
@@ -62,7 +64,7 @@ variable "security_rule" {
       protocol                   = "Tcp"
       source_port_range          = "*"
       destination_port_range     = "22"
-      source_address_prefix      = "*"
+      source_address_prefix      = "VirtualNetwork" # As VMs não têm IP público: SSH só pela rede interna
       destination_address_prefix = "*"
     },
     {
@@ -134,7 +136,7 @@ locals {
 variable "resource_group_name" {
   type        = string
   default     = "rg_storage_account_blobs_teleginsk"
-  description = ""
+  description = "Nome do resource group criado para o projeto."
 }
 
 variable "resource_group_location" {
